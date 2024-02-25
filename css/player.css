@@ -56,3 +56,30 @@
   font-size: 14px;
   margin-top: 4px;
 }
+
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.progress-wrap input[type="range"],
+.volume-wrap input[type="range"] {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+#seekBar {
+  flex: 1;
+}
+
+.volume-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
