@@ -35,3 +35,24 @@
   grid-template-columns: 1fr 1fr;
   gap: 24px;
 }
+
+.now-playing {
+  background-color: var(--panel-alt);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.cover-art {
+  width: 180px;
+  height: 180px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.artist-name {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
