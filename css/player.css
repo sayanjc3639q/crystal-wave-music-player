@@ -83,3 +83,38 @@
   gap: 8px;
   margin-top: 14px;
 }
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.controls button,
+.small-btn {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.controls button:hover,
+.small-btn:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.controls button.play-main {
+  background-color: var(--accent);
+  color: #082f49;
+  font-weight: 700;
+  padding: 9px 18px;
+}
+
+.controls button.active-mode {
+  border-color: var(--accent);
+  color: var(--accent);
+}
