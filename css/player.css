@@ -118,3 +118,35 @@
   border-color: var(--accent);
   color: var(--accent);
 }
+
+.playlist-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.playlist-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+#searchInput {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--panel-alt);
+  color: var(--text);
+  font-size: 13px;
+  width: 170px;
+}
+
+.playlist-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 330px;
+  overflow-y: auto;
+}
