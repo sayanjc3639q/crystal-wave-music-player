@@ -22,5 +22,29 @@ const TRACKS = [
     src: "audio/neon_horizon.wav",
     cover: "assets/covers/neon_horizon.svg",
     duration: "0:06"
+  },
+  {
+    id: 4,
+    title: "Velvet Echo",
+    artist: "Ambient Chill",
+    src: "audio/velvet_echo.wav",
+    cover: "assets/covers/velvet_echo.svg",
+    duration: "0:06"
+  },
+  {
+    id: 5,
+    title: "Starlight Pulse",
+    artist: "Synthwave",
+    src: "audio/starlight_pulse.wav",
+    cover: "assets/covers/starlight_pulse.svg",
+    duration: "0:06"
+  },
+  {
+    id: 6,
+    title: "Ocean Glass",
+    artist: "Deep Focus",
+    src: "audio/ocean_glass.wav",
+    cover: "assets/covers/ocean_glass.svg",
+    duration: "0:06"
   }
 ];
