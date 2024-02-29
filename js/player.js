@@ -96,3 +96,44 @@ muteBtn.addEventListener("click", function () {
   audio.muted = !audio.muted;
   muteBtn.innerText = audio.muted ? "Muted" : "Vol";
 });
+
+const playlistList = document.getElementById("playlistList");
+
+function renderPlaylist(filterText) {
+  const query = (filterText || "").toLowerCase();
+  playlistList.innerHTML = "";
+
+  TRACKS.forEach(function (track, idx) {
+    if (
+      query &&
+      !track.title.toLowerCase().includes(query) &&
+      !track.artist.toLowerCase().includes(query)
+    ) {
+      return;
+    }
+
+    const li = document.createElement("li");
+    li.className = "playlist-item" + (idx === currentIdx ? " active" : "");
+
+    const info = document.createElement("div");
+    info.innerHTML =
+      '<div class="playlist-item-title">' + track.title + "</div>" +
+      '<div class="playlist-item-artist">' + track.artist + "</div>";
+
+    const dur = document.createElement("span");
+    dur.className = "playlist-item-artist";
+    dur.innerText = track.duration;
+
+    li.appendChild(info);
+    li.appendChild(dur);
+    li.addEventListener("click", function () {
+      loadTrack(idx);
+      playTrack();
+      renderPlaylist(document.getElementById("searchInput").value);
+    });
+
+    playlistList.appendChild(li);
+  });
+}
+
+renderPlaylist("");
