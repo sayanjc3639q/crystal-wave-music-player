@@ -37,3 +37,21 @@ playPauseBtn.addEventListener("click", function () {
 });
 
 loadTrack(0);
+
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+function nextTrack() {
+  const next = (currentIdx + 1) % TRACKS.length;
+  loadTrack(next);
+  playTrack();
+}
+
+function prevTrack() {
+  const prev = (currentIdx - 1 + TRACKS.length) % TRACKS.length;
+  loadTrack(prev);
+  playTrack();
+}
+
+nextBtn.addEventListener("click", nextTrack);
+prevBtn.addEventListener("click", prevTrack);
