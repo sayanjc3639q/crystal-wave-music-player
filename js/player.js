@@ -55,3 +55,22 @@ function prevTrack() {
 
 nextBtn.addEventListener("click", nextTrack);
 prevBtn.addEventListener("click", prevTrack);
+
+const seekBar = document.getElementById("seekBar");
+const currentTimeEl = document.getElementById("currentTime");
+const totalDurationEl = document.getElementById("totalDuration");
+
+function formatTime(secs) {
+  if (isNaN(secs)) return "0:00";
+  const m = Math.floor(secs / 60);
+  const s = Math.floor(secs % 60);
+  return m + ":" + (s < 10 ? "0" + s : s);
+}
+
+audio.addEventListener("timeupdate", function () {
+  if (audio.duration) {
+    seekBar.value = (audio.currentTime / audio.duration) * 100;
+    currentTimeEl.innerText = formatTime(audio.currentTime);
+    totalDurationEl.innerText = formatTime(audio.duration);
+  }
+});
