@@ -142,3 +142,39 @@ const searchInput = document.getElementById("searchInput");
 searchInput.addEventListener("input", function () {
   renderPlaylist(searchInput.value);
 });
+
+const shuffleBtn = document.getElementById("shuffleBtn");
+const repeatBtn = document.getElementById("repeatBtn");
+
+let isShuffle = false;
+let isRepeat = false;
+
+shuffleBtn.addEventListener("click", function () {
+  isShuffle = !isShuffle;
+  shuffleBtn.classList.toggle("active-mode", isShuffle);
+});
+
+repeatBtn.addEventListener("click", function () {
+  isRepeat = !isRepeat;
+  repeatBtn.classList.toggle("active-mode", isRepeat);
+});
+
+audio.addEventListener("ended", function () {
+  if (isRepeat) {
+    audio.currentTime = 0;
+    playTrack();
+    return;
+  }
+  if (isShuffle) {
+    let randIdx = Math.floor(Math.random() * TRACKS.length);
+    if (TRACKS.length > 1 && randIdx === currentIdx) {
+      randIdx = (randIdx + 1) % TRACKS.length;
+    }
+    loadTrack(randIdx);
+    playTrack();
+    renderPlaylist(searchInput.value);
+    return;
+  }
+  nextTrack();
+  renderPlaylist(searchInput.value);
+});
