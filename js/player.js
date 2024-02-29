@@ -74,3 +74,9 @@ audio.addEventListener("timeupdate", function () {
     totalDurationEl.innerText = formatTime(audio.duration);
   }
 });
+
+seekBar.addEventListener("input", function () {
+  if (audio.duration) {
+    audio.currentTime = (seekBar.value / 100) * audio.duration;
+  }
+});
