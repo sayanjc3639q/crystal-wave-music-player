@@ -137,3 +137,8 @@ function renderPlaylist(filterText) {
 }
 
 renderPlaylist("");
+
+const searchInput = document.getElementById("searchInput");
+searchInput.addEventListener("input", function () {
+  renderPlaylist(searchInput.value);
+});
