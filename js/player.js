@@ -178,3 +178,13 @@ audio.addEventListener("ended", function () {
   nextTrack();
   renderPlaylist(searchInput.value);
 });
+
+const savedVolume = localStorage.getItem("crystal_wave_volume");
+if (savedVolume !== null) {
+  volumeBar.value = savedVolume;
+  audio.volume = parseFloat(savedVolume);
+}
+
+volumeBar.addEventListener("change", function () {
+  localStorage.setItem("crystal_wave_volume", volumeBar.value);
+});
