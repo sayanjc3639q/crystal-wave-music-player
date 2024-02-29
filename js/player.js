@@ -80,3 +80,19 @@ seekBar.addEventListener("input", function () {
     audio.currentTime = (seekBar.value / 100) * audio.duration;
   }
 });
+
+const volumeBar = document.getElementById("volumeBar");
+const muteBtn = document.getElementById("muteBtn");
+
+audio.volume = parseFloat(volumeBar.value);
+
+volumeBar.addEventListener("input", function () {
+  audio.volume = parseFloat(volumeBar.value);
+  audio.muted = audio.volume === 0;
+  muteBtn.innerText = audio.muted ? "Muted" : "Vol";
+});
+
+muteBtn.addEventListener("click", function () {
+  audio.muted = !audio.muted;
+  muteBtn.innerText = audio.muted ? "Muted" : "Vol";
+});
