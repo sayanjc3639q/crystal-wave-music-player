@@ -188,3 +188,18 @@ if (savedVolume !== null) {
 volumeBar.addEventListener("change", function () {
   localStorage.setItem("crystal_wave_volume", volumeBar.value);
 });
+
+document.addEventListener("keydown", function (e) {
+  if (document.activeElement === searchInput) return;
+  if (e.code === "Space") {
+    e.preventDefault();
+    if (isPlaying) pauseTrack();
+    else playTrack();
+  } else if (e.code === "ArrowRight") {
+    nextTrack();
+    renderPlaylist(searchInput.value);
+  } else if (e.code === "ArrowLeft") {
+    prevTrack();
+    renderPlaylist(searchInput.value);
+  }
+});
