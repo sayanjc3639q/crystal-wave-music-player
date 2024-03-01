@@ -203,3 +203,28 @@ document.addEventListener("keydown", function (e) {
     renderPlaylist(searchInput.value);
   }
 });
+
+const vizBars = document.querySelectorAll("#visualizer span");
+let vizTimer = null;
+
+function startVisualizer() {
+  if (vizTimer) return;
+  vizTimer = setInterval(function () {
+    vizBars.forEach(function (bar) {
+      const h = Math.floor(Math.random() * 22) + 5;
+      bar.style.height = h + "px";
+    });
+  }, 150);
+}
+
+function stopVisualizer() {
+  clearInterval(vizTimer);
+  vizTimer = null;
+  vizBars.forEach(function (bar) {
+    bar.style.height = "6px";
+  });
+}
+
+audio.addEventListener("play", startVisualizer);
+audio.addEventListener("pause", stopVisualizer);
+audio.addEventListener("ended", stopVisualizer);
