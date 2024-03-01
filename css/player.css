@@ -186,3 +186,20 @@
     grid-template-columns: 1fr;
   }
 }
+
+.visualizer {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 5px;
+  height: 28px;
+  margin-top: 12px;
+}
+
+.visualizer span {
+  width: 5px;
+  height: 6px;
+  background-color: var(--accent);
+  border-radius: 3px;
+  transition: height 0.15s ease;
+}
