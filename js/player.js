@@ -236,3 +236,9 @@ nextBtn.addEventListener("click", function () {
 prevBtn.addEventListener("click", function () {
   renderPlaylist(searchInput ? searchInput.value : "");
 });
+
+audio.addEventListener("loadedmetadata", function () {
+  seekBar.value = 0;
+  currentTimeEl.innerText = "0:00";
+  totalDurationEl.innerText = formatTime(audio.duration);
+});
