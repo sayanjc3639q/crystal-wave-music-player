@@ -228,3 +228,11 @@ function stopVisualizer() {
 audio.addEventListener("play", startVisualizer);
 audio.addEventListener("pause", stopVisualizer);
 audio.addEventListener("ended", stopVisualizer);
+
+nextBtn.addEventListener("click", function () {
+  renderPlaylist(searchInput ? searchInput.value : "");
+});
+
+prevBtn.addEventListener("click", function () {
+  renderPlaylist(searchInput ? searchInput.value : "");
+});
