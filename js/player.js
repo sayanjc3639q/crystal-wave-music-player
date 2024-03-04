@@ -242,3 +242,8 @@ audio.addEventListener("loadedmetadata", function () {
   currentTimeEl.innerText = "0:00";
   totalDurationEl.innerText = formatTime(audio.duration);
 });
+
+const trackCountBadge = document.getElementById("trackCountBadge");
+if (trackCountBadge) {
+  trackCountBadge.innerText = TRACKS.length + " Tracks";
+}
