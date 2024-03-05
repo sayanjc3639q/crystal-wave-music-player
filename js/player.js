@@ -247,3 +247,13 @@ const trackCountBadge = document.getElementById("trackCountBadge");
 if (trackCountBadge) {
   trackCountBadge.innerText = TRACKS.length + " Tracks";
 }
+
+searchInput.addEventListener("input", function () {
+  if (playlistList.children.length === 0) {
+    const empty = document.createElement("li");
+    empty.className = "playlist-item-artist";
+    empty.style.padding = "12px";
+    empty.innerText = "No matching tracks found.";
+    playlistList.appendChild(empty);
+  }
+});
