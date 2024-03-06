@@ -257,3 +257,11 @@ searchInput.addEventListener("input", function () {
     playlistList.appendChild(empty);
   }
 });
+
+audio.addEventListener("play", function () {
+  document.title = TRACKS[currentIdx].title + " - Crystal Wave";
+});
+
+audio.addEventListener("pause", function () {
+  document.title = "Crystal Wave - Music Player";
+});
