@@ -212,3 +212,7 @@
   background-color: rgba(148, 163, 184, 0.35);
   border-radius: 999px;
 }
+
+.cover-art.playing {
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
+}
