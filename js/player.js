@@ -265,3 +265,11 @@ audio.addEventListener("play", function () {
 audio.addEventListener("pause", function () {
   document.title = "Crystal Wave - Music Player";
 });
+
+audio.addEventListener("play", function () {
+  coverImg.classList.add("playing");
+});
+
+audio.addEventListener("pause", function () {
+  coverImg.classList.remove("playing");
+});
