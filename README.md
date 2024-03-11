@@ -9,3 +9,12 @@ An intermediate HTML, CSS, and vanilla JavaScript web music player with a hardco
 - Volume slider with Mute toggle and `localStorage` persistence
 - Live playlist search filter and keyboard shortcuts (`Space`, `ArrowLeft`, `ArrowRight`)
 - Animated visualizer bars during playback
+
+## Project Structure
+- `index.html` — Player layout and playlist view
+- `css/base.css` & `css/player.css` — Modular dark crystal theme styles
+- `js/tracks.js` — Hardcoded track metadata
+- `js/player.js` — Audio playback, playlist, and keyboard controls
+- `audio/` — Local audio tracks
+- `assets/covers/` — Album cover artwork
+- `netlify.toml` — Static hosting configuration
