@@ -18,3 +18,6 @@ An intermediate HTML, CSS, and vanilla JavaScript web music player with a hardco
 - `audio/` — Local audio tracks
 - `assets/covers/` — Album cover artwork
 - `netlify.toml` — Static hosting configuration
+
+## How to Run
+Open `index.html` with VS Code Live Server or any static file server, or deploy directly to Netlify.
