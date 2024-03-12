@@ -1,12 +1,15 @@
 :root {
-  --bg: #0b1120;
-  --panel: #131c31;
-  --panel-alt: #1b2742;
+  --bg: #050a14;
+  --sidebar: #030712;
+  --panel: #0b1324;
+  --panel-alt: #131e36;
+  --bar: #070d1b;
   --text: #f1f5f9;
   --muted: #94a3b8;
-  --accent: #38bdf8;
-  --accent-hover: #0ea5e9;
-  --border: rgba(255, 255, 255, 0.08);
+  --accent: #3b82f6;
+  --accent-bright: #38bdf8;
+  --accent-dark: #1d4ed8;
+  --border: rgba(148, 163, 184, 0.12);
 }
 
 * {
@@ -17,11 +20,10 @@
 }
 
 body {
-  background: radial-gradient(circle at top, #172554, var(--bg));
+  background-color: var(--bg);
   color: var(--text);
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+  flex-direction: column;
 }

@@ -8,47 +8,82 @@
   <link rel="stylesheet" href="css/player.css">
 </head>
 <body>
-  <div class="player-shell">
-    <header class="app-header">
-      <h1>Crystal Wave</h1>
-      <span id="trackCountBadge" class="badge">6 Tracks</span>
-    </header>
-    <main class="player-grid">
-      <section class="now-playing">
-        <img id="coverImg" src="assets/covers/midnight_drift.svg" alt="Album Cover" class="cover-art">
-        <h2 id="trackTitle">Select a track</h2>
-        <p id="trackArtist" class="artist-name">--</p>
-        <div id="visualizer" class="visualizer">
-          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  <div class="spotify-app">
+    <aside class="sidebar">
+      <div class="brand">Crystal Wave</div>
+      <nav class="side-nav">
+        <button class="side-link active" id="navAllBtn">Home</button>
+        <button class="side-link" id="navLikedBtn">Liked Songs</button>
+      </nav>
+      <div class="side-section">
+        <div class="side-title">Your Playlists</div>
+        <div class="side-playlist active">YouTube Downloads</div>
+        <div class="side-playlist">Late Night Synth</div>
+        <div class="side-playlist">Deep Focus Mix</div>
+      </div>
+    </aside>
+
+    <main class="main-view">
+      <header class="top-bar">
+        <input type="text" id="searchInput" aria-label="Filter playlist tracks" placeholder="What do you want to listen to?">
+        <span id="trackCountBadge" class="badge">6 Tracks</span>
+      </header>
+
+      <section class="playlist-hero">
+        <img id="heroCoverImg" src="assets/covers/midnight_drift.svg" alt="Playlist Cover" class="hero-cover">
+        <div class="hero-meta">
+          <span class="hero-type">PLAYLIST</span>
+          <h1>Crystal Wave Mix</h1>
+          <p>Downloaded local synthwave &amp; lo-fi tracks &bull; Ready offline</p>
         </div>
-        <div class="progress-wrap">
-          <span id="currentTime">0:00</span>
-          <input type="range" id="seekBar" min="0" max="100" value="0">
-          <span id="totalDuration">0:00</span>
-        </div>
-        <div class="controls">
-          <button id="shuffleBtn" title="Shuffle">Shuffle</button>
-          <button id="prevBtn" title="Previous">Prev</button>
-          <button id="playPauseBtn" class="play-main" title="Play/Pause">Play</button>
-          <button id="nextBtn" title="Next">Next</button>
-          <button id="repeatBtn" title="Repeat">Repeat</button>
-        </div>
-        <div class="volume-wrap">
-          <button id="muteBtn" class="small-btn">Vol</button>
-          <input type="range" id="volumeBar" min="0" max="1" step="0.05" value="0.8">
-        </div>
-        <audio id="audioPlayer"></audio>
       </section>
-      <section class="playlist-panel">
-        <div class="playlist-top">
-          <h3>Playlist</h3>
-          <input type="text" id="searchInput" aria-label="Filter playlist tracks" placeholder="Filter tracks...">
+
+      <section class="track-table-wrap">
+        <div class="track-table-head">
+          <span>#</span>
+          <span>Title</span>
+          <span>Like</span>
+          <span>Time</span>
         </div>
         <ul id="playlistList" class="playlist-list"></ul>
       </section>
     </main>
-    <footer class="app-footer">Space: Play/Pause | Left/Right: Prev/Next</footer>
   </div>
+
+  <footer class="player-bar">
+    <div class="bar-left">
+      <img id="coverImg" src="assets/covers/midnight_drift.svg" alt="Album Cover" class="bar-cover">
+      <div class="bar-track-info">
+        <div id="trackTitle" class="bar-title">Select a track</div>
+        <div id="trackArtist" class="bar-artist">--</div>
+      </div>
+      <div id="visualizer" class="visualizer">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <div class="bar-center">
+      <div class="controls">
+        <button id="shuffleBtn" title="Shuffle">Shuffle</button>
+        <button id="prevBtn" title="Previous">Prev</button>
+        <button id="playPauseBtn" class="play-main" title="Play/Pause">Play</button>
+        <button id="nextBtn" title="Next">Next</button>
+        <button id="repeatBtn" title="Repeat">Repeat</button>
+      </div>
+      <div class="progress-wrap">
+        <span id="currentTime">0:00</span>
+        <input type="range" id="seekBar" min="0" max="100" value="0">
+        <span id="totalDuration">0:00</span>
+      </div>
+    </div>
+
+    <div class="bar-right">
+      <button id="muteBtn" class="small-btn">Vol</button>
+      <input type="range" id="volumeBar" min="0" max="1" step="0.05" value="0.8">
+    </div>
+  </footer>
+
+  <audio id="audioPlayer"></audio>
   <script src="js/tracks.js"></script>
   <script src="js/player.js"></script>
 </body>
